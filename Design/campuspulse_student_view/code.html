@@ -1,0 +1,491 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CampusPulse — Student View</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0037B0',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1D4ED8',
+        'on-primary-container': '#FFFFFF',
+        'primary-fixed': '#DCE1FF',
+        'on-primary-fixed': '#001551',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FFEDE3',
+        'on-secondary-container': '#4D2600',
+        'tertiary': '#7F2500',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#FFDBCF',
+        'on-tertiary-container': '#390C00',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#F8F9FB',
+        'on-background': '#191C1E',
+        'surface': '#F8F9FB',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F2F4F6',
+        'surface-container': '#ECEEF0',
+        'surface-container-high': '#E6E8EA',
+        'surface-container-highest': '#E0E3E5',
+        'on-surface': '#191C1E',
+        'surface-variant': '#E0E1F4',
+        'on-surface-variant': '#434655',
+        'outline': '#747686',
+        'outline-variant': '#C4C5D7',
+        'inverse-surface': '#2D3133',
+        'inverse-on-surface': '#EFF1F3',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.15px', fontWeight: '700' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Shared App Shell: Sticky Top Navbar -->
+  <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg h-[68px] flex items-center justify-between gap-gutter-md">
+      <!-- Left: Brand + Primary Nav -->
+      <div class="flex items-center gap-gutter-lg">
+        <a href="StudentEvents.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">bolt</span>
+          </div>
+          <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-surface">CampusPulse</span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" role="status" aria-label="Database connected" class="inline-block w-2 h-2 rounded-full bg-success"></span>
+        </a>
+
+        <nav aria-label="Role workspaces" class="hidden md:flex items-center gap-gutter-xs">
+          <a href="../student-events/StudentEvents.html" aria-current="page" class="px-gutter-md py-gutter-sm rounded bg-primary-fixed text-on-primary-fixed transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Student Feed</span>
+          </a>
+          <a href="../organizer-hub/OrganizerHub.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Organizer Hub</span>
+          </a>
+          <a href="../admin-reports/AdminReports.html" class="px-gutter-md py-gutter-sm rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Admin Reports</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Right Corner: Database User ID Dropdown + Role Switcher Dropdown -->
+      <div class="flex items-center gap-gutter-sm">
+        <!-- User ID Selector Dropdown (fetched from users table) -->
+        <div class="relative">
+          <label for="user-id-select" class="sr-only">Active User ID from Database</label>
+          <div class="flex items-center gap-gutter-xs bg-surface-container-low border border-outline-variant rounded px-gutter-sm py-1.5">
+            <span class="material-symbols-outlined text-[16px] text-on-surface-variant" aria-hidden="true">database</span>
+            <select id="user-id-select" aria-label="Select User ID from users table" class="bg-transparent border-0 p-0 pr-gutter-lg font-mono text-mono-sm text-on-surface focus:ring-0 cursor-pointer">
+              <option value="8f2c91a0-4b1e-4c9a-9f02-11a4b8e90121" selected>8f2c91a0 · maya.lin@stateu.edu</option>
+              <option value="3d7e10b4-92c1-4e8f-8a11-77c2d9f03412">3d7e10b4 · dev.patel@stateu.edu</option>
+              <option value="c49a22f1-05d8-41b3-b604-99e1a0c45678">c49a22f1 · zoe.kim@stateu.edu</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Role Switcher Dropdown -->
+        <div class="relative">
+          <label for="role-switcher-select" class="sr-only">Switch Active Role</label>
+          <div class="flex items-center gap-gutter-xs bg-primary-fixed border border-primary/20 rounded px-gutter-sm py-1.5">
+            <span class="material-symbols-outlined text-[16px] text-on-primary-fixed" aria-hidden="true">school</span>
+            <select id="role-switcher-select" aria-label="Switch Role" onchange="if(this.value) window.location.href=this.value" class="bg-transparent border-0 p-0 pr-gutter-lg font-label text-label-md text-on-primary-fixed focus:ring-0 cursor-pointer">
+              <option value="../student-events/StudentEvents.html" selected>Role: Student</option>
+              <option value="../organizer-hub/OrganizerHub.html">Role: Organizer</option>
+              <option value="../admin-reports/AdminReports.html">Role: Admin</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl flex flex-col gap-gutter-xl">
+
+    <!-- Featured Retention Spotlight + Student Pass Strip -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+      <!-- Featured Event Banner (8 cols) -->
+      <article class="lg:col-span-8 rounded-md bg-surface-container-lowest border border-outline-variant overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <div class="md:col-span-5 relative min-h-[220px]">
+          <img src="images/image_1.png" alt="Students collaborating at AI Systems Hackathon" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-7 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <span data-component-id="badge-warning" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-warning-container text-on-warning-container">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">2 Seats Left</span>
+              </span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">GET /api/events</span>
+            </div>
+            <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface text-balance">AI Systems Hackathon 2026</h1>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty max-w-prose">
+              24-hour campus build sprint in Engineering Quad. Hardware kits, mentor office hours, and midnight ramen included.
+            </p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-surface-container-high">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface tabular-nums">48 / 50 seats filled</span>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-warning tabular-nums">96% full</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container-high overflow-hidden">
+              <div class="h-full bg-warning rounded-full" style="width: 96%"></div>
+            </div>
+            <div class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <button type="button" onclick="reserveSeat(&#39;evt_hackathon&#39;, this)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Reserve Seat</span>
+              </button>
+              <button type="button" onclick="openEventDrawer(&#39;evt_hackathon&#39;)" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+                <span data-design-text-token="label-lg" class="font-label text-label-lg">Event Details</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Student Retention Card: My Campus Pass (4 cols) -->
+      <aside data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="lg:col-span-4 rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">My Campus Pass</h2>
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">3-Week Streak</span>
+            </span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+            Student mode: browse published events and reserve seats with instant 201/409 confirmation.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="rounded bg-surface-container-low p-gutter-md border border-surface-container-high">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block">Confirmed Passes</span>
+            <span id="student-pass-count" data-design-text-token="headline-lg" class="font-headline text-headline-lg text-primary tabular-nums">2</span>
+          </div>
+          <div class="rounded bg-surface-container-low p-gutter-md border border-surface-container-high">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block">This Week</span>
+            <span data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface tabular-nums">4</span>
+          </div>
+        </div>
+
+        <button type="button" onclick="switchStudentTab(&#39;registrations&#39;)" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm min-h-[40px] rounded bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">confirmation_number</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">View My Registrations</span>
+        </button>
+      </aside>
+    </section>
+
+    <!-- Tabbed Workspace: Browse Events vs My Registrations -->
+    <section class="flex flex-col gap-gutter-lg">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md border-b border-outline-variant pb-gutter-md">
+        <div role="tablist" aria-label="Student event views" class="flex items-center gap-gutter-sm">
+          <button id="tab-browse" role="tab" aria-selected="true" onclick="switchStudentTab(&#39;browse&#39;)" class="px-gutter-md py-gutter-sm rounded bg-primary text-on-primary transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Browse Events (4)</span>
+          </button>
+          <button id="tab-registrations" role="tab" aria-selected="false" onclick="switchStudentTab(&#39;registrations&#39;)" class="px-gutter-md py-gutter-sm rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">My Registrations</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <div class="relative">
+            <span class="material-symbols-outlined text-[18px] text-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input type="search" id="student-search" oninput="filterEvents(this.value)" placeholder="Search campus events..." class="pl-9 pr-gutter-md py-gutter-sm rounded border border-outline-variant bg-surface-container-lowest text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-primary">
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel 1: Browse Events Grid -->
+      <div id="panel-browse" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Event Card 1: Indie Rooftop Jam -->
+        <article data-event-title="indie rooftop jam" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="images/image_2.png" alt="Indie Rooftop Jam" class="w-full h-44 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Open · 201 Ready</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">64 / 120 seats</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Indie Rooftop Jam</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Four student bands live on the Student Union Terrace with complimentary mocktails.</p>
+            </div>
+          </div>
+          <footer class="p-gutter-lg pt-gutter-md border-t border-surface-container-high flex items-center justify-between gap-gutter-sm">
+            <button type="button" onclick="reserveSeat(&#39;evt_rooftop&#39;, this)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[40px] rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Reserve Seat</span>
+            </button>
+            <button type="button" onclick="openEventDrawer(&#39;evt_rooftop&#39;)" aria-label="View Indie Rooftop Jam details" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Event Card 2: Robotics Demo Day -->
+        <article data-event-title="robotics demo day" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="images/image_3.png" alt="Robotics Demo Day" class="w-full h-44 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Open · 201 Ready</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">38 / 60 seats</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Robotics Demo Day</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Live autonomous rover trials and robotic arm demos by the Mechatronics Club.</p>
+            </div>
+          </div>
+          <footer class="p-gutter-lg pt-gutter-md border-t border-surface-container-high flex items-center justify-between gap-gutter-sm">
+            <button type="button" onclick="reserveSeat(&#39;evt_robotics&#39;, this)" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[40px] rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Reserve Seat</span>
+            </button>
+            <button type="button" onclick="openEventDrawer(&#39;evt_robotics&#39;)" aria-label="View Robotics Demo Day details" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Event Card 3: Design Critique Night (Already Registered -> 409 state demo) -->
+        <article data-event-title="design critique night" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full rounded-md bg-surface-container-lowest border border-outline-variant overflow-hidden flex flex-col justify-between">
+          <div>
+            <img src="images/image_4.png" alt="Design Critique Night" class="w-full h-44 object-cover">
+            <div class="p-gutter-lg flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span data-component-id="badge-error" data-component-type="badge" data-component-variant="error" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-error-container text-on-error-container">
+                  <span data-design-text-token="label-sm" class="font-label text-label-sm">Full · 409</span>
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">40 / 40 seats</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Design Critique Night</h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Portfolio pin-ups and rapid feedback with senior industrial &amp; product designers.</p>
+            </div>
+          </div>
+          <footer class="p-gutter-lg pt-gutter-md border-t border-surface-container-high flex items-center justify-between gap-gutter-sm">
+            <button type="button" disabled data-component-id="button-primary-disabled" data-component-type="button" data-component-variant="primary" class="flex-1 inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[40px] rounded bg-surface-container-high text-on-surface-variant cursor-not-allowed">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Already Registered</span>
+            </button>
+            <button type="button" onclick="openEventDrawer(&#39;evt_design&#39;)" aria-label="View Design Critique Night details" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">info</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+
+      <!-- Panel 2: My Registrations (GET /api/me/registrations) -->
+      <div id="panel-registrations" hidden>
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-md bg-surface-container-lowest border border-outline-variant">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Registration ID</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Event Title</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Created At</span></th>
+                <th scope="col" class="px-gutter-md py-gutter-sm"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant uppercase">Status</span></th>
+              </tr>
+            </thead>
+            <tbody id="my-registrations-body" class="divide-y divide-surface-container-high">
+              <tr class="hover:bg-surface-container-low">
+                <td class="px-gutter-md py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">reg_91f2a4c0-7b1e</span></td>
+                <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">Design Critique Night</span></td>
+                <td class="px-gutter-md py-gutter-md tabular-nums"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">2026-12-29 19:14 UTC</span></td>
+                <td class="px-gutter-md py-gutter-md">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Confirmed</span>
+                  </span>
+                </td>
+              </tr>
+              <tr class="hover:bg-surface-container-low">
+                <td class="px-gutter-md py-gutter-md"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">reg_44b8e190-2d3a</span></td>
+                <td class="px-gutter-md py-gutter-md"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface font-medium">Campus Founders Mixer</span></td>
+                <td class="px-gutter-md py-gutter-md tabular-nums"><span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">2026-12-28 11:05 UTC</span></td>
+                <td class="px-gutter-md py-gutter-md">
+                  <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-success-container text-on-success-container">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm">Confirmed</span>
+                  </span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Event Detail Slide-over Drawer (GET /api/events/{id}) -->
+  <dialog id="event-detail-drawer" data-component-id="modal-drawer" data-component-type="modal" data-component-variant="drawer" aria-labelledby="drawer-event-title" class="ml-auto mr-0 my-0 h-full max-h-[1024px] w-full max-w-md rounded-l-md bg-surface-container-lowest border-l border-outline-variant p-0 shadow-xl backdrop:bg-on-surface/40" data-stitch-vh="max-h-[1024px]===max-h-screen">
+    <header class="flex items-center justify-between p-gutter-lg border-b border-surface-container-high">
+      <div>
+        <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary block">GET /api/events/{id}</span>
+        <h2 id="drawer-event-title" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Event Details</h2>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;event-detail-drawer&#39;).close()" aria-label="Close dialog" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:bg-surface-container-low">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">close</span>
+      </button>
+    </header>
+    <div id="drawer-event-body" class="p-gutter-lg flex flex-col gap-gutter-md">
+      <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Loading event metadata...</p>
+    </div>
+  </dialog>
+
+  <!-- Toast feedback for POST /api/registrations (201 / 409) -->
+  <div id="toast-banner" hidden class="fixed bottom-6 right-6 z-40 rounded-md bg-inverse-surface text-inverse-on-surface px-gutter-lg py-gutter-md shadow-lg flex items-center gap-gutter-sm">
+    <span class="material-symbols-outlined text-[20px] text-success" aria-hidden="true">check_circle</span>
+    <span id="toast-text" data-design-text-token="body-md" class="font-body text-body-md">201 Created — Seat reserved!</span>
+  </div>
+
+  <script>
+    const EVENTS = {
+      evt_hackathon: { id: 'a1b2c3d4-1111-4000-8000-000000000001', title: 'AI Systems Hackathon 2026', capacity: 50, filled: 48, status: 'open', organizer: '3d7e10b4-92c1-4e8f-8a11-77c2d9f03412', desc: '24-hour campus build sprint in Engineering Quad with hardware kits and mentors.' },
+      evt_rooftop: { id: 'a1b2c3d4-2222-4000-8000-000000000002', title: 'Indie Rooftop Jam', capacity: 120, filled: 64, status: 'open', organizer: '3d7e10b4-92c1-4e8f-8a11-77c2d9f03412', desc: 'Four student bands live on the Student Union Terrace with complimentary mocktails.' },
+      evt_robotics: { id: 'a1b2c3d4-3333-4000-8000-000000000003', title: 'Robotics Demo Day', capacity: 60, filled: 38, status: 'open', organizer: 'c49a22f1-05d8-41b3-b604-99e1a0c45678', desc: 'Live autonomous rover trials and robotic arm demos by the Mechatronics Club.' },
+      evt_design: { id: 'a1b2c3d4-4444-4000-8000-000000000004', title: 'Design Critique Night', capacity: 40, filled: 40, status: 'full', organizer: 'c49a22f1-05d8-41b3-b604-99e1a0c45678', desc: 'Portfolio pin-ups and rapid feedback with senior industrial & product designers.' }
+    };
+    const registered = new Set(['evt_design']);
+
+    function switchStudentTab(tab) {
+      const isBrowse = tab === 'browse';
+      document.getElementById('panel-browse').hidden = !isBrowse;
+      document.getElementById('panel-registrations').hidden = isBrowse;
+      document.getElementById('tab-browse').setAttribute('aria-selected', String(isBrowse));
+      document.getElementById('tab-registrations').setAttribute('aria-selected', String(!isBrowse));
+      document.getElementById('tab-browse').className = isBrowse
+        ? 'px-gutter-md py-gutter-sm rounded bg-primary text-on-primary transition-colors duration-state-change'
+        : 'px-gutter-md py-gutter-sm rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change';
+      document.getElementById('tab-registrations').className = !isBrowse
+        ? 'px-gutter-md py-gutter-sm rounded bg-primary text-on-primary transition-colors duration-state-change'
+        : 'px-gutter-md py-gutter-sm rounded bg-surface-container-lowest text-on-surface-variant border border-outline-variant hover:bg-surface-container-low transition-colors duration-state-change';
+    }
+
+    function filterEvents(q) {
+      const term = q.trim().toLowerCase();
+      document.querySelectorAll('#panel-browse article').forEach(card => {
+        const title = card.getAttribute('data-event-title') || '';
+        card.hidden = term && !title.includes(term);
+      });
+    }
+
+    function reserveSeat(key, btn) {
+      const toast = document.getElementById('toast-banner');
+      const toastText = document.getElementById('toast-text');
+      if (registered.has(key)) {
+        toastText.textContent = '409 Conflict — Already registered for this event';
+        toast.hidden = false;
+        setTimeout(() => { toast.hidden = true; }, 2800);
+        return;
+      }
+      registered.add(key);
+      btn.disabled = true;
+      btn.className = 'flex-1 inline-flex items-center justify-center px-gutter-md py-gutter-sm min-h-[40px] rounded bg-surface-container-high text-on-surface-variant cursor-not-allowed';
+      btn.innerHTML = '<span data-design-text-token="label-lg" class="font-label text-label-lg">Registered (201)</span>';
+      const countEl = document.getElementById('student-pass-count');
+      countEl.textContent = String(Number(countEl.textContent) + 1);
+      toastText.textContent = '201 Created — Seat reserved for ' + EVENTS[key].title;
+      toast.hidden = false;
+      setTimeout(() => { toast.hidden = true; }, 2800);
+    }
+
+    function openEventDrawer(key) {
+      const ev = EVENTS[key];
+      document.getElementById('drawer-event-title').textContent = ev.title;
+      document.getElementById('drawer-event-body').innerHTML = `
+        <div class="rounded bg-surface-container-low p-gutter-md border border-surface-container-high flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-sm text-on-surface-variant">event.id (uuid)</span>
+          <span class="font-mono text-mono-sm text-on-surface">${ev.id}</span>
+          <span class="font-label text-label-sm text-on-surface-variant mt-gutter-xs">organizer_id (uuid)</span>
+          <span class="font-mono text-mono-sm text-on-surface">${ev.organizer}</span>
+        </div>
+        <p class="font-body text-body-md text-on-surface-variant">${ev.desc}</p>
+        <div class="flex items-center justify-between pt-gutter-sm border-t border-surface-container-high">
+          <span class="font-label text-label-md text-on-surface tabular-nums">Capacity: ${ev.filled} / ${ev.capacity}</span>
+          <span class="font-label text-label-sm uppercase px-gutter-sm py-gutter-xs rounded-full bg-primary-fixed text-on-primary-fixed">${ev.status}</span>
+        </div>
+      `;
+      document.getElementById('event-detail-drawer').showModal();
+    }
+  </script>
+
+
+</body></html>
